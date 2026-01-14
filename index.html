@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menghubungkan ke Bot...</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .loader { border: 5px solid #f3f3f3; border-top: 5px solid #ee4d2d; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="loader"></div>
+    <h3>Sedang menghubungkan Shopee ke Bot...</h3>
+    <p>Mohon tunggu sebentar.</p>
+
+    <script>
+        // 1. Masukkan URL Google Apps Script Anda di sini (yang akhiran /exec)
+        var googleScriptUrl = "https://script.google.com/macros/s/AKfycbzEmj2kvQWGwByS_3jGvaXc_VTPE5eptb28TNkLHSKFk8OKCF_lcbcEtRM5ro2KJBDs/exec"; 
+
+        // 2. Ambil parameter code dan shop_id dari URL Vercel
+        var urlParams = new URLSearchParams(window.location.search);
+        var code = urlParams.get('code');
+        var shop_id = urlParams.get('shop_id');
+
+        // 3. Jika ada kode, lempar ke Google Script
+        if (code && shop_id) {
+            window.location.href = googleScriptUrl + "?code=" + code + "&shop_id=" + shop_id;
+        } else {
+            document.body.innerHTML = "<h3>Error: Tidak ada kode otorisasi dari Shopee.</h3>";
+        }
+    </script>
+</body>
+</html>
